@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Kavshiri · Tbilisi Loves You" android:allowBackup="false">
+        <meta-data android:name="kavshiri.api" android:value="1" />
+        <meta-data android:name="kavshiri.ssid" android:value="Tbilisi Loves You" />
+        <meta-data android:name="kavshiri.host" android:value="delta-comm.connect" />
+        <meta-data android:name="kavshiri.entry" android:value="ge.usltd.kavshiri.extension.tbilisi.Tbilisi" />
+    </application>
+</manifest>

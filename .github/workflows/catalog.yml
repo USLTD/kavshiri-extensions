@@ -1,0 +1,62 @@
+name: Build private extensions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Test and assemble
+        run: java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain :tbilisi:testReleaseUnitTest :tbilisi:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: tbilisi/build/outputs/apk/release/tbilisi-release-unsigned.apk
+          if-no-files-found: error
+  publish:
+    needs: apk
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+          path: unsigned/
+      - name: Sign, verify and generate catalog
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash ci/catalog.sh
+      - name: Publish static files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin gh-pages; then
+            git fetch origin gh-pages
+            git switch -C gh-pages FETCH_HEAD
+          else
+            git switch --orphan gh-pages
+          fi
+          cp -R "$RUNNER_TEMP/catalog/." .
+          git add -- .nojekyll index.json index.html apk SHA256SUMS.txt
+          git commit -m "Publish extensions for ${GITHUB_SHA:0:8}"
+          git push origin HEAD:gh-pages
