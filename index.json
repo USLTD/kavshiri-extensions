@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "revision": "cdf45be1ce4c6a3773f508dbf2c0a506827382bc",
+  "extensions": [
+    {
+      "package": "ge.usltd.kavshiri.extension.tbilisi",
+      "versionName": "1.0.2",
+      "versionCode": 2,
+      "name": "Tbilisi Loves You",
+      "host": "delta-comm.connect",
+      "api": 1,
+      "file": "apk/tbilisi-2.apk",
+      "size": 2102533,
+      "sha256": "492a5624a74319b52c52134335b6aa70bd359dcb83d5de2e67b31b31edfee618",
+      "signer": "1ec9af77bd40481670433e6f913a7707add02d7f64bf2346682e7ab8646d1396",
+      "channel": "development"
+    }
+  ]
+}
