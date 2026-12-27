@@ -11,7 +11,7 @@ The Tbilisi Loves You extension implements the network match, portal session and
 Use JDK 21 and Android SDK 36. Run
 
 ```sh
-java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain :tbilisi:testReleaseUnitTest :tbilisi:assembleRelease
+java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain :tbilisi:testDebugUnitTest :tbilisi:assembleRelease
 ```
 
 ## Publishing
